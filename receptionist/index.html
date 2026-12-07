@@ -16,7 +16,7 @@
 <link rel="preload" as="font" type="font/woff2" href="../fonts/dm-sans-var.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="../fonts/fraunces-var.woff2" crossorigin>
 <link rel="stylesheet" href="../style.css">
-<link rel="stylesheet" href="rx.css?v=20261205">
+<link rel="stylesheet" href="rx.css?v=20261207">
 <script>function loadScript(a){var b=document.getElementsByTagName("head")[0],c=document.createElement("script");c.type="text/javascript",c.src="https://tracker.metricool.com/resources/be.js",c.onreadystatechange=a,c.onload=a,b.appendChild(c)}loadScript(function(){beTracker.t({hash:"2cf0f167452511f308bb941673565e3a"})});</script>
 </head>
 <body>
@@ -32,7 +32,8 @@
       <a href="#problem">The problem</a>
       <a href="#what">What it does</a>
       <a href="#how">How the demo works</a>
-      <a class="btn btn-small" href="#demo">Get <span class="rx-hide-sm">my&nbsp;</span>demo call</a>
+      <a href="#pricing">Pricing</a>
+      <a class="btn btn-small" href="#demo" data-intent="demo">Get <span class="rx-hide-sm">my&nbsp;</span>demo call</a>
     </nav>
   </div>
 </header>
@@ -47,23 +48,31 @@
         <p class="lead">An AI receptionist that answers the calls your office misses, after hours, on weekends and when every agent is busy. It knows your listings, takes down every caller&rsquo;s details, and passes the lead straight to your team.</p>
         <p class="lead rx-lead-small">Enter your website and mobile number. We build an agent from your own site and it calls you a few minutes later, so you can hear it the way your callers would.</p>
         <div class="hero-actions">
-          <a class="btn btn-primary" href="#demo">Get my demo call <span aria-hidden="true">&rarr;</span></a>
-          <a class="btn btn-outline rx-call" href="tel:+15165143537"><span aria-hidden="true">&#9742;</span> Or call our sample agent now: <span class="rx-nw">+1 (516) 514-3537</span></a>
+          <a class="btn btn-primary" href="#demo" data-intent="demo">Get my demo call <span aria-hidden="true">&rarr;</span></a>
+          <a class="btn btn-outline" href="#trial" data-intent="trial">Start free trial</a>
         </div>
-        <p class="hero-note">On the sample line, try asking about a listing, or say you want to sell your home.</p>
+        <p class="rx-trial-note">7-day free trial. Cancel anytime.</p>
+        <p class="hero-note"><a class="rx-sample" href="tel:+15165143537"><span aria-hidden="true">&#9742;</span> Or call our sample agent now: <span class="rx-nw">+1 (516) 514-3537</span></a><br>On the sample line, try asking about a listing, or say you want to sell your home.</p>
       </div>
 
       <div class="rx-form-card" id="demo">
+        <span id="trial" class="rx-anchor" aria-hidden="true"></span>
         <div id="rx-body">
-          <p class="eyebrow">Free demo</p>
-          <h2 class="rx-form-title">Get my demo call</h2>
-          <p class="modal-intro">Your agent is built from your website, then it calls your mobile in a few minutes.</p>
+          <p class="eyebrow" id="rx-eyebrow">Free demo</p>
+          <h2 class="rx-form-title" id="rx-title">Get my demo call</h2>
+          <p class="modal-intro" id="rx-intro">Your agent is built from your website, then it calls your mobile in a few minutes.</p>
+          <div class="rx-intent" role="group" aria-label="What would you like?">
+            <button type="button" class="rx-intent-btn is-active" data-intent="demo" aria-pressed="true">Demo call</button>
+            <button type="button" class="rx-intent-btn" data-intent="trial" aria-pressed="false">Free trial</button>
+          </div>
           <form id="rx-form" class="pform" action="https://api.web3forms.com/submit" method="POST">
             <input type="hidden" name="access_key" value="7d551a6a-05c1-472f-bfa6-667464fc5e83">
             <input type="hidden" name="subject" value="[Receptionist demo request]" id="rx-subject">
             <input type="hidden" name="from_name" value="Exclusive Website Online receptionist page">
             <input type="hidden" name="redirect" value="https://exclusivewebsite.online/receptionist/thanks.html">
-            <input type="hidden" name="request_type" value="receptionist_demo_call">
+            <input type="hidden" name="request_type" value="receptionist_demo_call" id="rx-type">
+            <input type="hidden" name="intent" value="demo" id="rx-intent">
+            <input type="hidden" name="plan" value="" id="rx-plan">
             <input type="hidden" name="phone_e164" id="rx-e164" value="">
             <input type="hidden" name="request_id" id="rx-reqid" value="">
             <input type="hidden" name="page" value="https://exclusivewebsite.online/receptionist/">
@@ -106,7 +115,8 @@
             </div>
             <p class="form-error" id="rx-error" role="alert" hidden></p>
             <button class="btn btn-primary btn-block" type="submit" id="rx-submit">Get my demo call</button>
-            <p class="consent">One demo call to the number you enter. We use your details only for this demo and to follow up about it. <a href="../privacy.html">Privacy</a></p>
+            <p class="rx-trial-note rx-trial-note--form" id="rx-trial-note" hidden>7-day free trial. Cancel anytime. We&rsquo;ll contact you to set it up. No card needed.</p>
+            <p class="consent">We use the number you enter for one demo call, and your details only for this demo or trial and to follow up about it. <a href="../privacy.html">Privacy</a></p>
           </form>
         </div>
       </div>
@@ -204,14 +214,105 @@
     </div>
   </section>
 
+  <section class="section section--surface" id="compare">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Your options</p>
+        <h2>Who answers when you can&rsquo;t?</h2>
+      </div>
+      <div class="rx-opts">
+        <article class="rx-opt">
+          <h3>Answer every call yourself</h3>
+          <p>Works while you&rsquo;re free. At a showing, in a meeting or after hours, the call waits or goes to voicemail.</p>
+        </article>
+        <article class="rx-opt">
+          <h3>Let it go to voicemail</h3>
+          <p>Callers who won&rsquo;t leave a message move on and call another brokerage.</p>
+        </article>
+        <article class="rx-opt">
+          <h3>Pay an answering service</h3>
+          <p>A live operator takes a message, often billed by the minute, and usually doesn&rsquo;t know your listings.</p>
+        </article>
+        <article class="rx-opt rx-opt--ours">
+          <h3>An AI receptionist built for your brokerage</h3>
+          <p>Answers every call in your brokerage&rsquo;s name, 24/7, knows your listings, and sends each lead and call summary to your agent. We set it up and support it for you.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="pricing">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Pricing</p>
+        <h2>Simple monthly plans</h2>
+        <p class="muted">Every plan includes setup and support from Danny, and a 7-day free trial. No card needed to start.</p>
+      </div>
+      <div class="rx-plans">
+        <article class="rx-plan">
+          <h3 class="rx-plan-name">Starter</h3>
+          <p class="rx-plan-for">For a small office or a single agent.</p>
+          <p class="rx-plan-price"><span class="rx-plan-cur">$</span>49 <span class="rx-plan-per">/ month</span></p>
+          <p class="rx-plan-mins">250 minutes per month</p>
+          <ul class="checks">
+            <li>Answers calls 24/7 in your brokerage&rsquo;s name</li>
+            <li>Knows your listings and office details</li>
+            <li>Captures name, phone, email and timeline</li>
+            <li>Lead and call summary sent to your agent</li>
+            <li>Setup and support by Danny</li>
+          </ul>
+          <a class="btn btn-outline btn-block" href="#trial" data-intent="trial" data-plan="Starter">Start free trial</a>
+          <p class="rx-trial-note">7-day free trial. Cancel anytime.</p>
+        </article>
+        <article class="rx-plan rx-plan--popular">
+          <p class="rx-badge">Most popular</p>
+          <h3 class="rx-plan-name">Professional</h3>
+          <p class="rx-plan-for">For a busy brokerage office.</p>
+          <p class="rx-plan-price"><span class="rx-plan-cur">$</span>149 <span class="rx-plan-per">/ month</span></p>
+          <p class="rx-plan-mins">900 minutes per month</p>
+          <ul class="checks">
+            <li>Answers calls 24/7 in your brokerage&rsquo;s name</li>
+            <li>Knows your listings and office details</li>
+            <li>Captures name, phone, email and timeline</li>
+            <li>Lead and call summary sent to your agent</li>
+            <li>Setup and support by Danny</li>
+          </ul>
+          <a class="btn btn-primary btn-block" href="#trial" data-intent="trial" data-plan="Professional">Start free trial</a>
+          <p class="rx-trial-note">7-day free trial. Cancel anytime.</p>
+        </article>
+        <article class="rx-plan">
+          <h3 class="rx-plan-name">Brokerage</h3>
+          <p class="rx-plan-for">For brokerages with several offices.</p>
+          <p class="rx-plan-price"><span class="rx-plan-cur">$</span>299 <span class="rx-plan-per">/ month</span></p>
+          <p class="rx-plan-mins">1,800 minutes per month</p>
+          <ul class="checks">
+            <li>Answers calls 24/7 in your brokerage&rsquo;s name</li>
+            <li>Knows your listings and office details</li>
+            <li>Captures name, phone, email and timeline</li>
+            <li>Lead and call summary sent to your agent</li>
+            <li>Setup and support by Danny</li>
+          </ul>
+          <a class="btn btn-outline btn-block" href="#trial" data-intent="trial" data-plan="Brokerage">Start free trial</a>
+          <p class="rx-trial-note">7-day free trial. Cancel anytime.</p>
+        </article>
+      </div>
+      <div class="rx-promise">
+        <h3>No surprise overage bills</h3>
+        <p>If you&rsquo;re getting close to your plan&rsquo;s minutes, we let you know and move you up to the next plan. You won&rsquo;t get a surprise per-minute charge.</p>
+      </div>
+    </div>
+  </section>
+
   <section class="section cta">
     <div class="container center narrow">
       <h2>Hear it for yourself.</h2>
       <p class="muted">Get a demo of an AI agent personalized for your real estate business, or call our sample agent right now.</p>
       <div class="hero-actions hero-actions--center">
-        <a class="btn btn-primary" href="#demo">Get my demo call <span aria-hidden="true">&rarr;</span></a>
-        <a class="btn btn-outline rx-call" href="tel:+15165143537"><span aria-hidden="true">&#9742;</span> Call +1 (516) 514-3537</a>
+        <a class="btn btn-primary" href="#demo" data-intent="demo">Get my demo call <span aria-hidden="true">&rarr;</span></a>
+        <a class="btn btn-outline" href="#trial" data-intent="trial">Start free trial</a>
       </div>
+      <p class="rx-trial-note">7-day free trial. Cancel anytime.</p>
+      <p class="muted rx-sample-bottom"><a href="tel:+15165143537"><span aria-hidden="true">&#9742;</span> Or call our sample agent now: <span class="rx-nw">+1 (516) 514-3537</span></a></p>
     </div>
   </section>
 
@@ -234,7 +335,7 @@
     <p>&copy; 2026 Exclusive Website Online. Calls with the AI agent may be recorded. The demo request form is sent through Web3Forms (web3forms.com). No tracking cookies. <a href="../privacy.html">Privacy</a></p>
   </div>
 </footer>
-<script src="rx.js?v=20261205" defer></script>
+<script src="rx.js?v=20261207" defer></script>
 <script>window.goatcounter={path:function(p){return location.host+p}}</script>
 <script data-goatcounter="https://exclusivewebsite.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>

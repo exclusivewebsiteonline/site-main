@@ -6,6 +6,54 @@
   form.noValidate = true;
   var $ = function (id) { return document.getElementById(id); };
   var btn = $('rx-submit'), errBox = $('rx-error');
+  var intent = 'demo', plan = '';
+  var COPY = {
+    demo: {
+      eyebrow: 'Free demo', title: 'Get my demo call',
+      intro: 'Your agent is built from your website, then it calls your mobile in a few minutes.',
+      submit: 'Get my demo call', subject: '[Receptionist demo request]', type: 'receptionist_demo_call'
+    },
+    trial: {
+      eyebrow: 'Free trial', title: 'Start your free trial',
+      intro: 'Tell us your brokerage and website. We build your agent from your own site, it calls your mobile for a demo in a few minutes, and we set up your 7-day free trial.',
+      submit: 'Start free trial', subject: '[Receptionist trial request]', type: 'receptionist_trial_request'
+    }
+  };
+  function setIntent(next, chosenPlan) {
+    intent = next === 'trial' ? 'trial' : 'demo';
+    if (intent === 'demo') plan = '';
+    else if (typeof chosenPlan === 'string') plan = chosenPlan;
+    var c = COPY[intent];
+    $('rx-eyebrow').textContent = c.eyebrow;
+    $('rx-title').textContent = c.title + (intent === 'trial' && plan ? ' (' + plan + ' plan)' : '');
+    $('rx-intro').textContent = c.intro;
+    btn.textContent = c.submit;
+    $('rx-subject').value = c.subject;
+    $('rx-type').value = c.type;
+    $('rx-intent').value = intent;
+    $('rx-plan').value = plan;
+    $('rx-trial-note').hidden = intent !== 'trial';
+    Array.prototype.forEach.call(document.querySelectorAll('.rx-intent-btn'), function (b) {
+      var on = b.getAttribute('data-intent') === intent;
+      b.classList.toggle('is-active', on); b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  }
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest ? e.target.closest('[data-intent]') : null;
+    if (!a) return;
+    var next = a.getAttribute('data-intent');
+    if (a.tagName === 'A') {
+      e.preventDefault();
+      setIntent(next, a.getAttribute('data-plan') || '');
+      var card = document.getElementById('demo');
+      card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      if (history.replaceState) history.replaceState(null, '', next === 'trial' ? '#trial' : '#demo');
+      setTimeout(function () { $('rx-brokerage').focus({ preventScroll: true }); }, 450);
+    } else {
+      setIntent(next, '');
+    }
+  });
+  if (location.hash === '#trial') setIntent('trial', '');
 
   function toE164(raw) {
     var s = String(raw || '').trim();
@@ -49,15 +97,18 @@
     var e164 = toE164($('rx-phone').value);
     var site = normUrl($('rx-website').value);
     var reqId = 'rx-' + new Date().toISOString().replace(/[-:]/g, '').replace(/\..*/, '') + '-' + Math.random().toString(36).slice(2, 6);
-    $('rx-subject').value = '[Receptionist demo request] ' + brokerage;
+    var subjectPrefix = COPY[intent].subject;
+    $('rx-subject').value = subjectPrefix + ' ' + brokerage;
     $('rx-e164').value = e164;
     $('rx-reqid').value = reqId;
     var payload = {
       access_key: form.access_key.value,
-      subject: '[Receptionist demo request] ' + brokerage,
+      subject: subjectPrefix + ' ' + brokerage,
+      intent: intent,
+      plan: plan,
       from_name: form.from_name.value,
       replyto: $('rx-email').value.trim(),
-      request_type: 'receptionist_demo_call',
+      request_type: COPY[intent].type,
       request_id: reqId,
       brokerage: brokerage,
       website: site,
@@ -77,14 +128,16 @@
     }).then(function (r) { return r.json(); }).then(function (j) {
       if (!j || !j.success) throw new Error((j && j.message) || 'failed');
       var first = payload.contact_name.split(' ')[0];
+      var num = e164.replace(/^\+1(\d{3})(\d{3})(\d{4})$/, '($1) $2-$3');
+      var trialLine = intent === 'trial' ? '<p>We&rsquo;ll also contact you to set up your 7-day free trial' + (plan ? ' on the ' + plan + ' plan' : '') + '. No card needed.</p>' : '';
       $('rx-body').innerHTML =
         '<div class="thanks" tabindex="-1" id="rx-thanks"><div class="thanks-mark" aria-hidden="true">&#10003;</div>' +
         '<h2>Thanks' + (first ? ', ' + first.replace(/[<>&"]/g, '') : '') + '.</h2>' +
-        '<p>Your agent is being built from your website now. It will call <strong>' + e164.replace(/^\+1(\d{3})(\d{3})(\d{4})$/, '($1) $2-$3') + '</strong> within a few minutes.</p>' +
+        '<p>Your agent is being built from your website now. It will call <strong>' + num + '</strong> within a few minutes.</p>' + trialLine +
         '<p>Can&rsquo;t wait? <a href="tel:+15165143537">Call our sample agent at +1 (516) 514-3537</a>.</p></div>';
       var t = $('rx-thanks'); if (t) t.focus();
     }).catch(function () {
-      btn.disabled = false; btn.textContent = 'Get my demo call';
+      btn.disabled = false; btn.textContent = COPY[intent].submit;
       errBox.innerHTML = 'Sorry, that didn&rsquo;t go through. Please try again, or email <a href="mailto:hello@exclusivewebsite.online?subject=Receptionist%20demo">hello@exclusivewebsite.online</a>.';
       errBox.hidden = false;
     });

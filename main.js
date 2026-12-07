@@ -72,8 +72,8 @@
     var ok = true, first = null;
     var shop = $('f-shop'), email = $('f-email'), ig = $('f-ig');
     var shopName = parseShop(shop.value);
-    if (!shop.value.trim()) { setErr(shop, 'Please enter your Etsy shop link or shop name.'); ok = false; first = first || shop; }
-    else if (!shopName) { setErr(shop, 'That doesn\u2019t look like an Etsy shop. Try etsy.com/shop/YourShop or just YourShop.'); ok = false; first = first || shop; }
+    if (!shop.value.trim()) { setErr(shop, 'Please enter your shop link or shop name.'); ok = false; first = first || shop; }
+    else if (!shopName) { setErr(shop, 'That doesn\u2019t look like a shop link we can use. Try just your shop name.'); ok = false; first = first || shop; }
     else setErr(shop, '');
     if (!email.value.trim()) { setErr(email, 'Please enter your email address.'); ok = false; first = first || email; }
     else if (!EMAIL.test(email.value.trim())) { setErr(email, 'Please check your email address.'); ok = false; first = first || email; }
@@ -91,7 +91,7 @@
   /* ---- submit ---- */
   var errBox = $('f-error'), btn = $('f-submit');
   function showError() {
-    errBox.innerHTML = 'Sorry, something went wrong and your request wasn\u2019t sent. Please try again, or email us at <a href="mailto:' + CONTACT + '?subject=Free%20preview%20request">' + CONTACT + '</a> with your Etsy shop link.';
+    errBox.innerHTML = 'Sorry, something went wrong and your request wasn\u2019t sent. Please try again, or email us at <a href="mailto:' + CONTACT + '?subject=Free%20preview%20request">' + CONTACT + '</a> with your shop link.';
     errBox.hidden = false;
     btn.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
   }

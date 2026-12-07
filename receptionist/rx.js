@@ -117,7 +117,7 @@
       phone_e164: e164,
       phone_as_typed: $('rx-phone').value.trim(),
       consent: 'yes',
-      consent_text: 'I agree to receive a call from an AI agent at this number about this demo.',
+      consent_text: 'I agree to receive a call from an AI agent at this number about this demo or free trial.',
       submitted_at_utc: new Date().toISOString(),
       page: form.page.value,
       botcheck: $('rx-honey').checked

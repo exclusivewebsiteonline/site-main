@@ -10,7 +10,7 @@
   var titleEl = document.getElementById("video-lightbox-title");
   var shopEl = document.querySelector(".video-lightbox-shop");
   var siteLink = document.getElementById("video-lightbox-site");
-  var etsyLink = document.getElementById("video-lightbox-etsy");
+  var storeLink = document.getElementById("video-lightbox-store");
   var lastFocus = null;
   var filterSlug = "all";
 
@@ -113,18 +113,18 @@
     titleEl.textContent = btn.getAttribute("data-title") || "";
     shopEl.textContent = btn.getAttribute("data-shop") || "";
     var shopUrl = btn.getAttribute("data-shop-url") || "#";
-    var etsyUrl = btn.getAttribute("data-etsy-url") || "";
+    var storeUrl = btn.getAttribute("data-store-url") || "";
     var isRoundup = btn.getAttribute("data-roundup") === "1";
     siteLink.href = shopUrl;
     siteLink.innerHTML = isRoundup
       ? 'See the shops <span aria-hidden="true">&rarr;</span>'
       : 'Visit their site <span aria-hidden="true">&rarr;</span>';
-    if (etsyUrl && !isRoundup) {
-      etsyLink.hidden = false;
-      etsyLink.href = etsyUrl;
+    if (storeUrl && !isRoundup) {
+      storeLink.hidden = false;
+      storeLink.href = storeUrl;
     } else {
-      etsyLink.hidden = true;
-      etsyLink.removeAttribute("href");
+      storeLink.hidden = true;
+      storeLink.removeAttribute("href");
     }
     player.setAttribute("preload", "none");
     player.poster = btn.getAttribute("data-poster") || "";
